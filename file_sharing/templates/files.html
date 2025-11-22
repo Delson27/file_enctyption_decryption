@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Management - SecureShare</title>
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link rel="stylesheet" href="../static/css/files.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                SecureShare
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="/dashboard">
+                        <i class="fas fa-upload"></i>
+                        Upload File
+                    </a>
+                </li>
+                <li>
+                    <a href="/receive">
+                        <i class="fas fa-download"></i>
+                        Receive File
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/files">
+                        <i class="fas fa-folder"></i>
+                        File Management
+                    </a>
+                </li>
+                <li>
+                    <a href="/settings">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </nav>
+
+        <main class="content">
+            <div class="files-container">
+                <div class="files-header">
+                    <h2><i class="fas fa-folder-open"></i> My Files</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-files" placeholder="Search files...">
+                    </div>
+                </div>
+
+                <div class="files-grid">
+                    {% for file in files %}
+                    <div class="file-card" data-filename="{{ file.filename }}">
+                        <div class="file-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="file-info">
+                            <h3>{{ file.filename }}</h3>
+                            <p><i class="fas fa-hdd"></i> {{ (file.size / 1024 / 1024) | round(2) }} MB</p>
+                            <p><i class="far fa-clock"></i> {{ file.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                        </div>
+                        <div class="file-actions">
+                            <button class="share-btn" data-id="{{ file.id }}">Share</button>
+                            <button class="download-btn" data-id="{{ file.id }}">Download</button>
+                            <button class="delete-btn" data-id="{{ file.id }}">Delete</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="share-modal" class="modal">
+        <div class="modal-content">
+            <h3>Share File</h3>
+            <div class="share-link-container">
+                <input type="text" id="share-link" readonly>
+                <button id="copy-link">Copy Link</button>
+            </div>
+            <button class="close-modal">Close</button>
+        </div>
+    </div>
+
+    <script src="../static/js/files.js"></script>
+</body>
+</html> 

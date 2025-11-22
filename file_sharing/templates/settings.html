@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings - SecureShare</title>
+    <link rel="stylesheet" href="../static/css/dashboard.css" />
+    <link rel="stylesheet" href="../static/css/settings.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        /* Light theme (default) */
+        --primary-color: #4361ee;
+        --primary-light: #eef2ff;
+        --danger-color: #ef4444;
+        --danger-light: #fee2e2;
+        --success-color: #10b981;
+        --text-primary: #1f2937;
+        --text-secondary: #6b7280;
+        --border-color: #e5e7eb;
+        --bg-light: #f9fafb;
+        --bg-color: #ffffff;
+        --card-bg: #ffffff;
+        --sidebar-bg: #f3f4f6;
+        --sidebar-hover: #e5e7eb;
+        --transition: all 0.3s ease;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Dark theme */
+      [data-theme="dark"] {
+        --primary-color: #5a7af8;
+        --primary-light: #2d3b6b;
+        --danger-color: #f87171;
+        --danger-light: #7f1d1d;
+        --success-color: #34d399;
+        --text-primary: #f3f4f6;
+        --text-secondary: #9ca3af;
+        --border-color: #374151;
+        --bg-color: #111827;
+        --bg-light: #1f2937;
+        --card-bg: #1f2937;
+        --sidebar-bg: #111827;
+        --sidebar-hover: #374151;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+
+      .settings-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .settings-header {
+        margin-bottom: 2.5rem;
+      }
+
+      .settings-header h2 {
+        font-size: 1.75rem;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .settings-header p {
+        color: var(--text-secondary);
+        margin: 0;
+      }
+
+      /* Base styles */
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .settings-section {
+        background: var(--card-bg);
+        border-radius: 12px;
+        box-shadow: var(--shadow-sm);
+        padding: 1.75rem 2rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--border-color);
+        transition: var(--transition);
+      }
+
+      .settings-section h3 {
+        font-size: 1.25rem;
+        color: var(--text-primary);
+        margin: 0 0 1.5rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .settings-section h3 i {
+        color: var(--primary-color);
+        font-size: 1.1em;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .form-group label i {
+        color: var(--primary-color);
+        width: 20px;
+        text-align: center;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: var(--transition);
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+      }
+
+      .btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: var(--transition);
+      }
+
+      .btn-primary {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: #3a56d4;
+        transform: translateY(-1px);
+      }
+
+      .btn-danger {
+        background-color: var(--danger-color);
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background-color: #dc2626;
+        transform: translateY(-1px);
+      }
+
+      .btn i {
+        font-size: 0.9em;
+      }
+
+      /* Theme Toggle */
+      .theme-toggle {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 24px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--primary-color);
+      }
+
+      input:focus + .slider {
+        box-shadow: 0 0 1px var(--primary-color);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      /* Storage Bar */
+      .storage-info {
+        margin-top: 1.5rem;
+      }
+
+      .storage-bar {
+        height: 10px;
+        background-color: #e5e7eb;
+        border-radius: 5px;
+        margin-bottom: 0.75rem;
+        overflow: hidden;
+      }
+
+      .storage-used {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary-color), #3f37c9);
+        border-radius: 5px;
+        transition: width 0.5s ease;
+      }
+
+      .storage-stats {
+        display: flex;
+        justify-content: space-between;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+      }
+
+      /* Danger Zone */
+      .danger-zone {
+        border-left: 4px solid var(--danger-color);
+      }
+
+      .danger-zone h3 {
+        color: var(--danger-color) !important;
+      }
+
+      .danger-zone h3 i {
+        color: var(--danger-color) !important;
+      }
+
+      .danger-actions {
+        margin-top: 1.5rem;
+      }
+
+      .danger-note {
+        color: var(--danger-color);
+        font-size: 0.9rem;
+        margin-top: 1rem;
+        padding: 0.75rem;
+        background-color: var(--danger-light);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .settings-container {
+          padding: 1rem;
+        }
+
+        .settings-section {
+          padding: 1.25rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <nav class="sidebar">
+        <div class="logo">
+          <i class="fas fa-shield-alt"></i>
+          SecureShare
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a href="/dashboard">
+              <i class="fas fa-upload"></i>
+              Upload File
+            </a>
+          </li>
+          <li>
+            <a href="/receive">
+              <i class="fas fa-download"></i>
+              Receive File
+            </a>
+          </li>
+          <li>
+            <a href="/files">
+              <i class="fas fa-folder"></i>
+              File Management
+            </a>
+          </li>
+          <li class="active">
+            <a href="/settings">
+              <i class="fas fa-cog"></i>
+              Settings
+            </a>
+          </li>
+        </ul>
+        <div class="logout-section">
+          <button onclick="logout()" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+          </button>
+        </div>
+      </nav>
+
+      <main class="content">
+        <div class="settings-container">
+          <div class="settings-header">
+            <h2><i class="fas fa-user-cog"></i> Account Settings</h2>
+            <p>Manage your account preferences and security settings</p>
+          </div>
+
+          <div class="settings-section">
+            <h3><i class="fas fa-user-edit"></i> Profile Information</h3>
+            <form id="profile-form" class="settings-form">
+              <div class="form-group">
+                <label for="username">
+                  <i class="fas fa-user"></i> Username
+                </label>
+                <input
+                  type="text"
+                  id="username"
+                  class="form-control"
+                  value="{{ user.username }}"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">
+                  <i class="fas fa-envelope"></i> Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  value="{{ user.email }}"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Changes
+              </button>
+            </form>
+          </div>
+
+          <div class="settings-section">
+            <h3><i class="fas fa-key"></i> Security</h3>
+            <form id="password-form" class="settings-form">
+              <div class="form-group">
+                <label for="current-password">
+                  <i class="fas fa-lock"></i> Current Password
+                </label>
+                <div class="password-input-wrapper">
+                  <input
+                    type="password"
+                    id="current-password"
+                    class="form-control"
+                    required
+                  />
+                  <span
+                    class="toggle-password"
+                    onclick="togglePassword('current-password')"
+                  >
+                    <i class="fas fa-eye-slash"></i>
+                  </span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="new-password">
+                  <i class="fas fa-key"></i> New Password
+                </label>
+                <div class="password-input-wrapper">
+                  <input
+                    type="password"
+                    id="new-password"
+                    class="form-control"
+                    required
+                  />
+                  <span
+                    class="toggle-password"
+                    onclick="togglePassword('new-password')"
+                  >
+                    <i class="fas fa-eye-slash"></i>
+                  </span>
+                </div>
+                <small class="text-muted"
+                  >Use at least 8 characters, one uppercase, one number and one
+                  special character</small
+                >
+              </div>
+              <div class="form-group">
+                <label for="confirm-password">
+                  <i class="fas fa-check-circle"></i> Confirm New Password
+                </label>
+                <div class="password-input-wrapper">
+                  <input
+                    type="password"
+                    id="confirm-new-password"
+                    class="form-control"
+                    required
+                  />
+                  <span
+                    class="toggle-password"
+                    onclick="togglePassword('confirm-new-password')"
+                  >
+                    <i class="fas fa-eye-slash"></i>
+                  </span>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-sync-alt"></i> Update Password
+              </button>
+            </form>
+          </div>
+
+          <div class="settings-section">
+            <h3><i class="fas fa-database"></i> Storage Usage</h3>
+            <div class="storage-info">
+              <div class="storage-stats">
+                <p>
+                  <strong>Used:</strong> {{ (user.storage_used / 1024 / 1024) |
+                  round(2) }} MB
+                </p>
+                <p>
+                  <strong>Available:</strong> {{ ((user.storage_limit -
+                  user.storage_used) / 1024 / 1024) | round(2) }} MB
+                </p>
+                <p>
+                  <strong>Total:</strong> {{ (user.storage_limit / 1024 / 1024 /
+                  1024) | round(2) }} GB
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section danger-zone">
+            <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+            <div class="danger-actions">
+              <button id="logout-btn" class="btn btn-danger">
+                <i class="fas fa-sign-out-alt"></i> Logout from all devices
+              </button>
+              <button
+                id="delete-account-btn"
+                class="btn btn-danger"
+                style="margin-top: 1rem"
+              >
+                <i class="fas fa-trash-alt"></i> Delete Account Permanently
+              </button>
+              <p class="danger-note">
+                <i class="fas fa-exclamation-circle"></i>
+                Warning: Deleting your account will permanently remove all your
+                data and cannot be undone.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      // Logout function
+      async function logout() {
+        if (confirm("Are you sure you want to logout?")) {
+          try {
+            const response = await fetch("/logout", {
+              method: "POST",
+              credentials: "same-origin",
+            });
+            if (response.ok || response.redirected) {
+              window.location.href = "/login";
+            } else {
+              console.error("Logout failed:", response.status);
+              window.location.href = "/login";
+            }
+          } catch (error) {
+            console.error("Logout error:", error);
+            window.location.href = "/login";
+          }
+        }
+      }
+
+      // Delete account function
+      document
+        .getElementById("delete-account-btn")
+        .addEventListener("click", function () {
+          if (
+            confirm(
+              "Are you sure you want to delete your account? This action cannot be undone."
+            )
+          ) {
+            fetch("/delete-account", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+            })
+              .then((response) => response.json())
+              .then((data) => {
+                if (data.success) {
+                  window.location.href = "/login";
+                } else {
+                  alert("Failed to delete account. Please try again.");
+                }
+              });
+          }
+        });
+    </script>
+  </body>
+</html>

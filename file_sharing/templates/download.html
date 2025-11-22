@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download File - SecureShare</title>
+    <link rel="stylesheet" href="../static/css/download.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="download-container">
+      <div class="download-box">
+        <div class="lock-icon">
+          <i class="fas fa-lock"></i>
+        </div>
+        <h2>Download Encrypted File</h2>
+        <p class="info-text">
+          <i class="fas fa-shield-alt"></i>
+          This file is encrypted. Enter the password to decrypt and download.
+        </p>
+        <form id="download-form">
+          <div class="form-group">
+            <label for="password">
+              <i class="fas fa-key"></i> Decryption Password
+            </label>
+            <div class="password-input-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter the password provided by the sender"
+                required
+              />
+              <span
+                class="toggle-password"
+                onclick="togglePassword('password')"
+              >
+                <i class="fas fa-eye-slash"></i>
+              </span>
+            </div>
+          </div>
+          <button type="submit">
+            <i class="fas fa-download"></i> Decrypt & Download
+          </button>
+        </form>
+        <div class="security-note">
+          <i class="fas fa-info-circle"></i>
+          <small
+            >Your file is protected with end-to-end encryption. The password is
+            not stored on our servers.</small
+          >
+        </div>
+      </div>
+    </div>
+    <script>
+      const fileId = "{{ file_id }}";
+    </script>
+    <script src="../static/js/download.js"></script>
+  </body>
+</html>

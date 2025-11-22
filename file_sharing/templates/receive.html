@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Receive File - SecureShare</title>
+    <link rel="stylesheet" href="../static/css/dashboard.css" />
+    <link rel="stylesheet" href="../static/css/receive.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <nav class="sidebar">
+        <div class="logo">
+          <i class="fas fa-shield-alt"></i>
+          SecureShare
+        </div>
+        <ul class="nav-links">
+          <li>
+            <a href="/dashboard">
+              <i class="fas fa-upload"></i>
+              Upload File
+            </a>
+          </li>
+          <li class="active">
+            <a href="/receive">
+              <i class="fas fa-download"></i>
+              Receive File
+            </a>
+          </li>
+          <li>
+            <a href="/files">
+              <i class="fas fa-folder"></i>
+              File Management
+            </a>
+          </li>
+          <li>
+            <a href="/settings">
+              <i class="fas fa-cog"></i>
+              Settings
+            </a>
+          </li>
+        </ul>
+        <div class="logout-section">
+          <button onclick="logout()" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+          </button>
+        </div>
+      </nav>
+
+      <main class="content">
+        <div class="receive-container">
+          <h2><i class="fas fa-download"></i> Receive Encrypted File</h2>
+          <div class="receive-box">
+            <form id="receive-form">
+              <div class="form-group">
+                <label for="file-link">
+                  <i class="fas fa-link"></i> File Link
+                </label>
+                <input
+                  type="text"
+                  id="file-link"
+                  placeholder="Paste the shared file link here"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="file-password">
+                  <i class="fas fa-lock"></i> Password
+                </label>
+                <div class="password-input-wrapper">
+                  <input
+                    type="password"
+                    id="file-password"
+                    placeholder="Enter file password"
+                  />
+                  <span
+                    class="toggle-password"
+                    onclick="togglePassword('file-password')"
+                  >
+                    <i class="fas fa-eye-slash"></i>
+                  </span>
+                </div>
+              </div>
+              <button type="submit" class="btn receive-btn">
+                <i class="fas fa-file-download"></i> Download File
+              </button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // Handle logout functionality
+      async function logout() {
+        if (confirm("Are you sure you want to logout?")) {
+          try {
+            const response = await fetch("/logout", {
+              method: "POST",
+              credentials: "same-origin",
+            });
+            if (response.ok || response.redirected) {
+              window.location.href = "/login";
+            } else {
+              console.error("Logout failed:", response.status);
+              window.location.href = "/login";
+            }
+          } catch (error) {
+            console.error("Logout error:", error);
+            window.location.href = "/login";
+          }
+        }
+      }
+    </script>
+    <script src="../static/js/receive.js"></script>
+  </body>
+</html>
